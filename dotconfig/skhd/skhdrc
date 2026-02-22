@@ -1,0 +1,123 @@
+#
+# application shortcuts
+#
+lalt - return : /Applications/Kitty.app/Contents/MacOS/kitty --single-instance -d ~ &>/dev/null
+shift + lalt - return : open ~
+
+cmd - h : skhd -k ""
+
+#
+# close window alias
+#
+lalt - w : skhd -k "cmd - w"
+
+#
+# focus in direction
+#
+lalt - h : yabai -m window --focus west
+lalt - j : yabai -m window --focus south
+lalt - k : yabai -m window --focus north
+lalt - l : yabai -m window --focus east
+
+#
+# swap window in direction
+#
+shift + lalt - h : yabai -m window --swap west
+shift + lalt - j : yabai -m window --swap south
+shift + lalt - k : yabai -m window --swap north
+shift + lalt - l : yabai -m window --swap east
+
+#
+# focus desktop
+#
+
+#us layout []
+#lcmd - 0x21 : yabai -m space --focus prev
+#lcmd - 0x1E : yabai -m space --focus next
+
+#jis layout []
+alt - 0x1E : yabai -m space --focus prev
+alt - 0x2A : yabai -m space --focus next
+
+lalt - 1 : yabai -m space --focus 1
+lalt - 2 : yabai -m space --focus 2
+lalt - 3 : yabai -m space --focus 3
+lalt - 4 : yabai -m space --focus 4
+lalt - 5 : yabai -m space --focus 5
+lalt - 6 : yabai -m space --focus 6
+lalt - 7 : yabai -m space --focus 7
+lalt - 8 : yabai -m space --focus 8
+lalt - 9 : yabai -m space --focus 9
+lalt - 0 : yabai -m space --focus 10
+
+# last desktop
+#alt - 0x21 : yabai -m space -
+
+#
+# focus last used space
+#
+lcmd - tab : yabai -m space --focus recent
+lalt - tab : yabai -m space --focus recent
+
+#
+# move window to space
+#
+shift + lalt - 1 : yabai -m window --space 1
+shift + lalt - 2 : yabai -m window --space 2
+shift + lalt - 3 : yabai -m window --space 3
+shift + lalt - 4 : yabai -m window --space 4
+shift + lalt - 5 : yabai -m window --space 5
+shift + lalt - 6 : yabai -m window --space 6
+shift + lalt - 7 : yabai -m window --space 7
+shift + lalt - 8 : yabai -m window --space 8
+shift + lalt - 9 : yabai -m window --space 9
+
+#
+#  resize
+#
+
+# increase window size
+lalt + lcmd - h : yabai -m window --resize left:-20:0
+lalt + lcmd - j : yabai -m window --resize bottom:0:20
+lalt + lcmd - k : yabai -m window --resize top:0:-20
+lalt + lcmd - l : yabai -m window --resize right:20:0
+
+# decrease window size
+shift + lalt + lcmd - h : yabai -m window --resize right:-20:0
+shift + lalt + lcmd - j : yabai -m window --resize top:0:20
+shift + lalt + lcmd - k : yabai -m window --resize bottom:0:-20
+shift + lalt + lcmd - l : yabai -m window --resize left:20:0
+
+#
+# move floating window
+#
+
+#lalt - left : yabai -m window --move rel:-20:0
+#lalt - up : yabai -m window --move rel:0:-20
+#lalt - down : yabai -m window --move rel:0:20
+#lalt - right : yabai -m window --move rel:20:0
+
+ralt - left : yabai -m window --move rel:-40:0
+ralt - up : yabai -m window --move rel:0:-40
+ralt - down : yabai -m window --move rel:0:40
+ralt - right : yabai -m window --move rel:40:0
+
+#
+# toggle window states
+#
+lalt - s : yabai -m window --toggle float
+lalt - p : yabai -m window --toggle sticky
+
+#
+# window size shortcuts
+#
+lcmd + alt - 0x2F : yabai -m window $(yabai -m query --windows --window | jq -e '."is-floating"' || echo "--toggle float") --grid 1:1800:1282:0:519:1
+lcmd + alt - 0x2B : yabai -m window $(yabai -m query --windows --window | jq -e '."is-floating"' || echo "--toggle float") --grid 1:1800:0:0:1286:1
+
+lcmd + alt - s : yabai -m window $(yabai -m query --windows --window | jq -e '."is-floating"' || echo "--toggle float") --grid 6:6:1:1:4:4
+lcmd + alt - p : yabai -m window $(yabai -m query --windows --window | jq -e '."is-sticky"' || echo "--toggle sticky") --grid 8:8:5:0:3:3
+
+
+lcmd + fn - f9 : /bin/sh /Users/na2/.local/bin/ankirecord -p
+lcmd + fn - f10 : /bin/sh /Users/na2/.local/bin/ankirecord -p -c
+

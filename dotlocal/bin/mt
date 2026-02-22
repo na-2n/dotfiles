@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""
+---------
+ Masstag
+---------
+Batch adds tags to all files in the current or specified directory
+
+Filenames can be formatted as:
+    Show Name S01E01.mp3
+    Show Name - 01.mp3
+    [Group] Show Name - 1.mp3
+    Show Name - S01E01 [...].mp3
+    etc...
+
+"""
+
+from enum import unique
+import os
+import sys
+import re
+import functools
+
+from dataclasses import dataclass
+from typing import Tuple
+
+import eyed3
+
+#r'^(\[.+\]\s?)?(?P<show>[^S-]+)( - )?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)',
+
+name_re = [
+    #re.compile(r'^(\[[^\]]+\]\s?)?(?P<show>([^-]+|[^()]+))(\s?-\s?)?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)'),
+    #re.compile(r'^(\[[^\]]+\][\s_]?)?(?P<show>([^-]+|[^()]+))([\s_]?-[\s_]?)?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)'),
+
+    re.compile(r'^([\[\(][^\]\)]+[\]\)])?\s?(?P<show>([^-]+|[^()]+))(\s?-\s?)?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)'),
+    re.compile(r'^([\[\(][^\]\)]+[\]\)])?[\s_]?(?P<show>([^-]+|[^()]+))([\s_]?-[\s_]?)?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)'),
+
+    # ^([\[\(][^\]\)]+[\]\)])?[\s_]?([^-]+)[\s_]-[\s_](S([0-9]+))?E?([0-9]+)
+    re.compile(r'^([\[(][^\])]+[\])])?[\s_]?(?P<show>[^-]+)[\s_]-[\s_](S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)')
+    #re.compile(r'^(\[[^\]]+\][\s_]?)?(?P<show>([^-]+))[\s_]?-[\s_]?(S(?P<season>[0-9]+))?E?(?P<episode>[0-9]+)'),
+]
+v_exts = [
+    '.mp3'
+]
+
+@dataclass
+class EpisodeFile:
+    number: int
+    season: int
+    year: str
+    show_name: str
+    path: str
+
+def tag_file(e):
+    af = eyed3.load(e.path)
+
+    if af.tag is None:
+        af.initTag()
+
+    af.tag.artist = e.show_name
+    af.tag.album = f'{e.show_name} Condensed Audio'
+    af.tag.album_artist = series_name
+    af.tag.title = f'{e.show_name} S{e.season:02d}E{e.number:02d}'
+    af.tag.track_num = e.number
+    af.tag.disc_num = e.season
+    af.tag.release_date = e.year
+    af.tag.save()
+
+    print(f'Saved tags for season {e.season} episode {e.number}')
+
+def parse_file(e, year: str, series_name: str, attempt: int, force_name=False) -> EpisodeFile:
+    if attempt >= len(name_re):
+        raise Exception("ran out of possible regexes, please add a new one")
+
+    title = e.path.split('/')[1].rsplit('.')[0]
+
+    m = name_re[attempt].search(title)
+
+    if m is None:
+       return EpisodeFile(0, 0, '', '', e.path)
+
+    show_name = series_name if force_name else m.group('show')
+    season = int(m.group('season') or '1')
+    episode = int(m.group('episode'))
+
+    series_name = series_name or show_name
+
+
+    return EpisodeFile(episode, season, year, series_name, e.path)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) <= 1:
+        print(f'usage: {sys.argv[0]} <year> [path] [series name]')
+        exit(0)
+
+    year, *rest = sys.argv[1:]
+    path = '.'
+    series_name = None
+    force_name = False
+
+    cur_show = None
+
+    if len(rest) > 0:
+        path = rest[0]
+
+    if len(rest) > 1:
+        series_name = rest[1]
+        force_name = True
+
+    with os.scandir(path) as it:
+        files = list(filter(lambda e: e.is_file() and any(ext for ext in v_exts if e.name.endswith(ext)), it))
+
+        def scan_files(attempt: int):
+            return [parse_file(e, year, series_name, attempt, force_name) for e in files]
+
+        attempt = 0
+        episodes = scan_files(attempt)
+
+        while len(set(map(lambda e: e.number, episodes))) != len(episodes):
+            attempt += 1
+            episodes = scan_files(attempt)
+
+        episodes = sorted(episodes, key=lambda e: e.number)
+
+        for e in episodes:
+            print(f'Found show {e.show_name} season {e.season} episode {e.number}')
+            tag_file(e)
+

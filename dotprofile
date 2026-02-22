@@ -1,0 +1,38 @@
+
+# MacPorts Installer addition on 2025-08-06_at_14:05:23: adding an appropriate PATH variable for use with MacPorts.
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+# Finished adapting your PATH environment variable for use with MacPorts.
+
+export PATH="~/.local/bin:$PATH"
+export PATH="/opt/local/bin:$PATH"
+export PATH="~/.ghcup/bin:$PATH"
+export PATH="$(brew --prefix rustup)/bin:$PATH"
+export PATH="$(brew --prefix make)}/libexec/gnubin:$PATH"
+export PATH="$(brew --prefix libtool)/libexec/gnubin:$PATH"
+export PATH="$(brew --prefix llvm)/bin:$PATH"
+export PATH="$(brew --prefix ruby)/bin:$PATH"
+export PATH="$(brew --prefix mingw-w64)/bin:$PATH"
+export PATH="$(brew --prefix)/bin:$PATH"
+export PATH="$PATH:~/.local/bin"
+export PATH="~/.local/bin:$PATH"
+
+#export LDFLAGS="-L$(brew --prefix ruby)/lib $LDFLAGS"
+#export CPPFLAGS="-I$(brew --prefix ruby)/include $CPPFLAGS"
+#export LDFLAGS="-L$(brew --prefix llvm)/lib $LDFLAGS"
+#export CPPFLAGS="-I$(brew --prefix llvm)/include $CPPFLAGS"
+#export LDFLAGS="-L$(brew --prefix llvm)/lib/unwind -lunwind $LDFLAGS"
+#export LDFLAGS="-L$(brew --prefix llvm)/lib/c++ $LDFLAGS"
+
+export QT_QPA_PLATFORM_PLUGIN_PATH="$(brew --prefix qt)/share/qt/plugins/platforms"
+
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+
+export bottles=~/Library/Application\ Support/CrossOver/Bottles/
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+test -r '/Users/na2/.opam/opam-init/init.sh' && . '/Users/na2/.opam/opam-init/init.sh' > /dev/null 2> /dev/null || true
+# END opam configuration

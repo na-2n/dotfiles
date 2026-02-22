@@ -1,0 +1,142 @@
+# suppress macOS bash warning
+export BASH_SILENCE_DEPRECATION_WARNING=1
+set +o posix
+
+# load profile
+if [ -f ~/.profile ]; then
+  . ~/.profile
+fi
+
+# load brew bash completion
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+
+# Test for an interactive shell.  There is no need to set anything
+# past this point for scp and rcp, and it's important to refrain from
+# outputting anything in those cases.
+if [[ $- != *i* ]] ; then
+    # Shell is non-interactive.  Be done now!
+    return
+fi
+
+#actual_nvim=$(which nvim)
+export EDITOR=nvim
+
+shopt -s globstar
+set -o vi
+
+alias cat='bat --theme=OneHalfDark'
+alias icat='kitty icat'
+alias grep='grep --color=auto'
+alias ls='ls --color=auto'
+#alias cp='cp --preserve=timestamps'
+alias python=python3
+alias py=python
+alias ipy='clear && python -i ~/.ipyenv.py'
+alias imv='qlmanage -p'
+alias cdbottles='cd "/Users/$USER/Library/Application Support/CrossOver/Bottles/"'
+
+alias fif='find . -type f -iname'
+alias fid='find . -type d -iname'
+
+resrc() {
+    source ~/.bashrc
+}
+
+nvi() {
+    if jobs %nvim >/dev/null 2>/dev/null; then
+        read -p "Found suspended neovim instance, are you sure you want to start a new one? [y/N]" -n 1 -r
+        echo
+
+        if [[ $REPLY =~ ^[Yy]$ ]]; then
+            nvim $@
+        else
+            fg %nvim
+        fi
+    else
+        nvim $@
+    fi
+}
+
+exists() {
+    [ -n "$(stat $1 2>/dev/null)" ]
+}
+
+RESET="\001\e[0m\002"
+BOLD="\001\e[1m\002"
+PINK="\001\e[38;5;206m\002"
+WHITE="\001\e[37m\002"
+GREEN="\001\e[32m\002"
+RED="\001\e[31m\002"
+YELLOW="\001\e[33m\002"
+
+: '
+_vcs_info() {
+    INFO=""
+
+    if [ -n "$(git rev-parse --is-inside-work-tree 2>/dev/null)" ]; then
+        BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+        CHANGES="$(git status --porcelain --ignore-submodules 2>/dev/null)"
+
+        if [ -n "$CHANGES" ]; then
+            ADDITIONS="$(git diff --numstat | gawk '{ i += $1 } END { print i }')"
+            DELETIONS="$(git diff --numstat | gawk '{ i += $2 } END { print i }')"
+
+            INFO=" (${YELLOW}${BRANCH}${WHITE})"
+
+            if [ -n "$ADDITIONS" ] && [ "$ADDITIONS" -gt 0 ]; then
+                INFO+=" ${GREEN}+${ADDITIONS}${WHITE}"
+            fi
+
+            if [ -n "$DELETIONS" ] && [ "$DELETIONS" -gt 0 ]; then
+                INFO+=" ${RED}-${DELETIONS}${WHITE}"
+            fi
+        else
+            INFO=" (${GREEN}${BRANCH}${WHITE})"
+        fi
+    fi
+
+    printf "$INFO"
+}
+'
+
+_exit_code() {
+    if [ "$?" != 0 ]; then
+        printf "[${RED}$?${WHITE}]"
+    fi
+}
+
+job_count() {
+    COUNT=$(jobs | wc -l)
+
+    if [ $COUNT -gt 0 ]; then
+        printf "(${YELLOW}$COUNT${WHITE})"
+    fi
+}
+
+_status_strip() {
+    code="$?"
+    has=0
+    str=""
+
+    if [ $code != 0 ]; then
+        str="[${RED}$code${WHITE}]"
+        has=1
+    fi
+
+    COUNT=$(jobs | wc -l | xargs)
+    if [ $COUNT -gt 0 ]; then
+        if [ $has -eq 1 ]; then
+            str="$str "
+        fi
+
+        str="${str}(${YELLOW}$COUNT${WHITE})"
+        has=1
+    fi
+
+    printf "$str"
+}
+
+PS1="${BOLD}${WHITE}\$(_status_strip) ${BOLD}${WHITE}\w ${RESET}${PINK}\$${RESET} "
+

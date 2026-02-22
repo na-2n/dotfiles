@@ -1,4 +1,4 @@
-# dotfiles
+# dotfiles - mac edition
 
-FreeBSD dotfiles I use on my ThinkPad X200
+configs used on my mac(book)
 
