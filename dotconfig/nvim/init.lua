@@ -33,6 +33,8 @@ Plug 'othree/yajs.vim'
 Plug 'stephpy/vim-yaml'
 Plug 'tikhomirov/vim-glsl'
 Plug 'aklt/plantuml-syntax'
+Plug 'bfrg/vim-c-cpp-modern'
+Plug 'd2lang/d2-vim'
 
 Plug 'kylechui/nvim-surround'
 
@@ -52,7 +54,7 @@ Plug('lervag/vimtex', { ['tag'] = 'v2.15' })
 --Plug('xuhdev/vim-latex-live-preview', { ["for"] = 'tex' })
 
 Plug 'neovim/nvim-lspconfig'
-Plug('nvim-treesitter/nvim-treesitter', { ["do"] = ':TSUpdate' })
+--Plug('nvim-treesitter/nvim-treesitter', { ["do"] = ':TSUpdate' })
 
 Plug('ms-jpq/coq_nvim', {["branch"] = 'coq'})
 Plug('ms-jpq/coq.thirdparty', {["branch"] = '3p'})
@@ -86,7 +88,7 @@ require('onedark').setup {
 
 require('onedarkpro').setup {
     plugins = {
-        treesitter = true,
+        treesitter = false,
     },
     options = {
         cursorline = true,
@@ -96,10 +98,16 @@ require('onedarkpro').setup {
     }
 }
 
+vim.diagnostic.enable = true
+vim.diagnostic.config({
+    virtual_lines = false,
+    virtual_text = true,
+})
+
 vim.cmd [[
     colorscheme onehalfdark
     "colorscheme one
-    "colorscheme onedark
+    ""colorscheme onedark
     filetype plugin indent on
     syntax enable
 ]]
@@ -122,6 +130,9 @@ require('lualine').setup {
 }
 --]]
 
+--require('nvim-treesitter').install { 'cpp', 'c', 'rust' }
+
+--[[
 require('nvim-treesitter.configs').setup {
     ensure_installed = { "cpp", "c", "rust" },
     sync_install = false,
@@ -138,6 +149,7 @@ require('nvim-treesitter.configs').setup {
     },
     additional_vim_regex_highlighting = false,
 }
+--]]
 
 require("nvim-surround").setup {}
 
@@ -145,6 +157,7 @@ vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('clangd')
 vim.lsp.enable('pyright')
 
+vim.g.coq_v1 = true
 vim.g.coq_settings = {
     auto_start = 'shut-up',
     display = {
@@ -153,7 +166,7 @@ vim.g.coq_settings = {
         },
     },
     keymap = {
-        recommended = false,
+        recommended = true,
         jump_to_mark = "<S-CR>",
     },
     clients = {
@@ -176,6 +189,8 @@ vim.g.coq_settings = {
     },
 }
 
+vim.keymap.set({'i','s'}, '<c-h>', function() vim.snippet.jump(1) end)
+
 vim.api.nvim_set_keymap('i', '<Esc>', [[pumvisible() ? "\<C-e><Esc>" : "\<Esc>"]], { expr = true, silent = true })
 vim.api.nvim_set_keymap('i', '<C-c>', [[pumvisible() ? "\<C-e><C-c>" : "\<C-c>"]], { expr = true, silent = true })
 vim.api.nvim_set_keymap('i', '<BS>', [[pumvisible() ? "\<C-e><BS>" : "\<BS>"]], { expr = true, silent = true })
@@ -195,3 +210,11 @@ end
 vim.api.nvim_set_keymap('i', '<S-CR>', '<cmd>lua SelectSnippetParameterFromInsert()<CR>', { noremap = true })
 
 local coq = require "coq"
+
+--vim.diagnostic.config({
+--     virtual_text = false
+--})
+
+-- Show line diagnostics automatically in hover window
+--vim.o.updatetime = 250
+--vim.cmd [[autocmd CursorHold,CursorHoldI * lua vim.diagnostic.open_float(nil, {focus=false})]]

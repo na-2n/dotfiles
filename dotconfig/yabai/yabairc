@@ -10,8 +10,9 @@
 yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
 sudo yabai --load-sa
 
-yabai -m signal --add event=window_destroyed active=yes action="yabai -m window --focus \$(yabai -m query --windows --space | jq '.[0].id')"
-yabai -m signal --add event=space_changed action="yabai -m window --focus \$(yabai -m query --windows --space | jq '.[0].id')"
+yabai -m signal --add event=window_destroyed active=yes action="yabai -m window --focus \$(yabai -m query --windows --space | jq 'map(select(.\"is-sticky\" == false)) | .[0].id')"
+yabai -m signal --add event=space_changed active=yes action="yabai -m window --focus \$(yabai -m query --windows --space | jq 'map(select(.\"is-sticky\" == false)) | .[0].id')"
+#yabai -m signal --add event=space_changed action="yabai -m window --focus \$(yabai -m query --windows --space | jq '.[0].id')"
 
 yabai -m space 1 --label browser
 yabai -m space 2 --label terminal
@@ -76,7 +77,7 @@ yabai -m rule --add app="^Thunderbird$" space=mail
 yabai -m config                                 \
     external_bar                 off:41:0       \
     menubar_opacity              1.0            \
-    mouse_follows_focus          on             \
+    mouse_follows_focus          off            \
     focus_follows_mouse          autoraise      \
     display_arrangement_order    default        \
     window_origin_display        default        \
