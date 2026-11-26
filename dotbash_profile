@@ -1,3 +1,5 @@
+bind -f ~/.inputrc
+
 # Load user profile file
 if [ -f ~/.profile ]; then
   . ~/.profile
@@ -7,9 +9,11 @@ if [ -f ~/.bashrc ]; then
   . ~/.bashrc
 fi
 
-export PNPM_HOME="/Users/$USER/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 
+
+. "$HOME/.local/bin/env"

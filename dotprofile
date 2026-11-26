@@ -6,26 +6,36 @@ export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 export PATH="~/.local/bin:$PATH"
 export PATH="/opt/local/bin:$PATH"
 export PATH="~/.ghcup/bin:$PATH"
+export PATH="$(brew --prefix mysql-client)/bin:$PATH"
 export PATH="$(brew --prefix rustup)/bin:$PATH"
 export PATH="$(brew --prefix make)}/libexec/gnubin:$PATH"
 export PATH="$(brew --prefix libtool)/libexec/gnubin:$PATH"
 export PATH="$(brew --prefix llvm)/bin:$PATH"
 export PATH="$(brew --prefix ruby)/bin:$PATH"
 export PATH="$(brew --prefix mingw-w64)/bin:$PATH"
+export PATH="$(brew --prefix python)/libexec/bin:$PATH"
 export PATH="$(brew --prefix)/bin:$PATH"
 export PATH="$PATH:~/.local/bin"
 export PATH="~/.local/bin:$PATH"
+export PATH="~/.cargo/bin:$PATH"
+export PATH="~/go/bin:$PATH"
+export PATH="$(brew --prefix ccache)/libexec:$PATH"
 
 #export LDFLAGS="-L$(brew --prefix ruby)/lib $LDFLAGS"
 #export CPPFLAGS="-I$(brew --prefix ruby)/include $CPPFLAGS"
-#export LDFLAGS="-L$(brew --prefix llvm)/lib $LDFLAGS"
-#export CPPFLAGS="-I$(brew --prefix llvm)/include $CPPFLAGS"
+#:export LDFLAGS="-L$(brew --prefix llvm)/lib $LDFLAGS"
+#export CXXFLAGS="-I$(brew --prefix llvm)/include $CPPFLAGS"
 #export LDFLAGS="-L$(brew --prefix llvm)/lib/unwind -lunwind $LDFLAGS"
 #export LDFLAGS="-L$(brew --prefix llvm)/lib/c++ $LDFLAGS"
+
+#export LDFLAGS="-L/opt/homebrew/lib $LDFLAGS"
+#export CXXFLAGS="-I/opt/homebrew/include $CPPFLAGS"
 
 export QT_QPA_PLATFORM_PLUGIN_PATH="$(brew --prefix qt)/share/qt/plugins/platforms"
 
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
+
+export DOTNET_ROOT="/opt/homebrew/opt/dotnet/libexec"
 
 export bottles=~/Library/Application\ Support/CrossOver/Bottles/
 
@@ -36,3 +46,7 @@ export bottles=~/Library/Application\ Support/CrossOver/Bottles/
 # This section can be safely removed at any time if needed.
 test -r '/Users/na2/.opam/opam-init/init.sh' && . '/Users/na2/.opam/opam-init/init.sh' > /dev/null 2> /dev/null || true
 # END opam configuration
+
+. "$HOME/.local/bin/env"
+
+#eval "$(conda "shell.$(basename "${SHELL}")" hook)"

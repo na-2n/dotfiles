@@ -29,13 +29,14 @@ set -o vi
 alias cat='bat --theme=OneHalfDark'
 alias icat='kitty icat'
 alias grep='grep --color=auto'
-alias ls='ls --color=auto'
+alias ls='ls --color=auto -L'
 #alias cp='cp --preserve=timestamps'
 alias python=python3
 alias py=python
-alias ipy='clear && python -i ~/.ipyenv.py'
+alias ipy='clear && python -i ~/.pyenv.py'
 alias imv='qlmanage -p'
 alias cdbottles='cd "/Users/$USER/Library/Application Support/CrossOver/Bottles/"'
+alias get_idf='. $HOME/esp/esp-idf/export.sh'
 
 alias fif='find . -type f -iname'
 alias fid='find . -type d -iname'
@@ -140,3 +141,5 @@ _status_strip() {
 
 PS1="${BOLD}${WHITE}\$(_status_strip) ${BOLD}${WHITE}\w ${RESET}${PINK}\$${RESET} "
 
+
+. "$HOME/.local/bin/env"

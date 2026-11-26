@@ -20,7 +20,12 @@ vim.cmd [[
     set shortmess+=c
     set signcolumn=yes
     set mouse=
+    set cino=l1,g0,t0
+
 ]]
+
+-- >s,e0,n0,f0,{0,}0,^0,L-1,:s,=s,l0,b0,gs,hs,N0,E0,ps,
+-- ts,is,+s,c3,C0,/0,(2s,us,U0,w0,W0,k0,m0,j0,J0,)20,*70,#0,P0
 
 local Plug = vim.fn['plug#']
 
@@ -157,6 +162,11 @@ vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('clangd')
 vim.lsp.enable('pyright')
 
+vim.lsp.config['vhdl_ls'] = {
+    cmd = { '/Users/na2/.cargo/bin/vhdl_ls' },
+}
+vim.lsp.enable('vhdl_ls')
+
 vim.g.coq_v1 = true
 vim.g.coq_settings = {
     auto_start = 'shut-up',
@@ -190,6 +200,7 @@ vim.g.coq_settings = {
 }
 
 vim.keymap.set({'i','s'}, '<c-h>', function() vim.snippet.jump(1) end)
+vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename)
 
 vim.api.nvim_set_keymap('i', '<Esc>', [[pumvisible() ? "\<C-e><Esc>" : "\<Esc>"]], { expr = true, silent = true })
 vim.api.nvim_set_keymap('i', '<C-c>', [[pumvisible() ? "\<C-e><C-c>" : "\<C-c>"]], { expr = true, silent = true })
