@@ -24,6 +24,9 @@ vim.cmd [[
 
 ]]
 
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- >s,e0,n0,f0,{0,}0,^0,L-1,:s,=s,l0,b0,gs,hs,N0,E0,ps,
 -- ts,is,+s,c3,C0,/0,(2s,us,U0,w0,W0,k0,m0,j0,J0,)20,*70,#0,P0
 
@@ -54,6 +57,7 @@ Plug('sonph/onehalf', { ["rtp"] = 'vim' })
 --Plug 'nvim-lualine/lualine.nvim'
 Plug 'itchyny/lightline.vim'
 Plug 'lukas-reineke/indent-blankline.nvim'
+Plug 'lewis6991/gitsigns.nvim'
 
 Plug('lervag/vimtex', { ['tag'] = 'v2.15' })
 --Plug('xuhdev/vim-latex-live-preview', { ["for"] = 'tex' })
@@ -201,6 +205,8 @@ vim.g.coq_settings = {
 
 vim.keymap.set({'i','s'}, '<c-h>', function() vim.snippet.jump(1) end)
 vim.keymap.set("n", "<leader>r", vim.lsp.buf.rename)
+vim.keymap.set("n", "<leader>e", function() vim.diagnostic.open_float({focus=false}) end)
+vim.keymap.set("n", "<leader>f", vim.lsp.buf.code_action);
 
 vim.api.nvim_set_keymap('i', '<Esc>', [[pumvisible() ? "\<C-e><Esc>" : "\<Esc>"]], { expr = true, silent = true })
 vim.api.nvim_set_keymap('i', '<C-c>', [[pumvisible() ? "\<C-e><C-c>" : "\<C-c>"]], { expr = true, silent = true })
